@@ -2621,7 +2621,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 https://mit-license.org/
 
 ================================================================================
-- create-ecdh v4.0.4 - Calvin Metcalf
+- create-ecdh v4.0.5 - Calvin Metcalf
 - https://github.com/crypto-browserify/createECDH.git
 ================================================================================
 
@@ -3568,7 +3568,7 @@ MIT
 https://mit-license.org/
 
 ================================================================================
-- pbkdf2 v3.1.5 - Daniel Cousens
+- pbkdf2 v3.1.7 - Daniel Cousens
 - https://github.com/browserify/pbkdf2.git
 ================================================================================
 
@@ -4318,7 +4318,7 @@ SOFTWARE.
 https://mit-license.org/
 
 ================================================================================
-- to-buffer v1.2.1 - Mathias Buus (@mafintosh)
+- to-buffer v1.2.2 - Mathias Buus (@mafintosh)
 - https://github.com/browserify/to-buffer.git
 ================================================================================
 
