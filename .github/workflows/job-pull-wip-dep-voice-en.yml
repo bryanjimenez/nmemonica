@@ -1,7 +1,8 @@
 on:
   workflow_call:
     secrets:
-      NMEMONICA_BUILD_PRIVATE_KEY:
+      # NMEMONICA_BUILD_PRIVATE_KEY:
+      NMEMONICA_TEMP_KEY:
         required: true
 permissions: {}
 
@@ -14,7 +15,8 @@ jobs:
         id: app-token
         with:
           client-id: ${{ vars.NMEMONICA_BUILD_CLIENT_ID }}
-          private-key: ${{ secrets.NMEMONICA_BUILD_PRIVATE_KEY }}
+          # private-key: ${{ secrets.NMEMONICA_BUILD_PRIVATE_KEY }}
+          private-key: ${{ secrets.NMEMONICA_TEMP_KEY }}
           owner: ${{ github.repository_owner }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #actions/checkout@v7
