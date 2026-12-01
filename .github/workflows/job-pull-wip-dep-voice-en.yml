@@ -1,0 +1,35 @@
+on:
+  workflow_call:
+    secrets:
+      NMEMONICA_BUILD_PRIVATE_KEY:
+        required: true
+permissions: {}
+
+jobs:
+  build-deps:
+    environment: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 #actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.NMEMONICA_BUILD_CLIENT_ID }}
+          private-key: ${{ secrets.NMEMONICA_BUILD_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #actions/checkout@v7
+        with:
+          repository: bryanjimenez/nmemonica-voice-en
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+          submodules: 'recursive'
+          ref: ${{ vars.DEP_VOICE_EN_REF }}
+          path: nmemonica-voice-en
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #actions/upload-artifact@v7
+        with:
+          name: nmemonica-voice-en-checkout
+          path: nmemonica-voice-en/
+          compression-level: 0
+          retention-days: 1
+

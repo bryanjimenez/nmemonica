@@ -1,0 +1,35 @@
+on:
+  workflow_call:
+    secrets:
+      NMEMONICA_BUILD_PRIVATE_KEY:
+        required: true
+permissions: {}
+
+jobs:
+  build-deps:
+    environment: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 #actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.NMEMONICA_BUILD_CLIENT_ID }}
+          private-key: ${{ secrets.NMEMONICA_BUILD_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #actions/checkout@v7
+        with:
+          repository: bryanjimenez/x-spreadsheet
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+          submodules: 'recursive'
+          ref: ${{ vars.DEP_X_SPREADSHEET_REF }}
+          path: x-spreadsheet
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #actions/upload-artifact@v7
+        with:
+          name: nmemonica-x-spreadsheet-checkout
+          path: x-spreadsheet/
+          compression-level: 0
+          retention-days: 1
+

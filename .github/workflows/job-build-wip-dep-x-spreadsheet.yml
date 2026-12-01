@@ -1,0 +1,49 @@
+on:
+  workflow_call:
+permissions: {}
+
+jobs:
+  build-deps:
+    environment: ci
+    runs-on: ubuntu-latest
+    steps:
+
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 #actions/download-artifact@v8
+        with:
+          name: nmemonica-x-spreadsheet-checkout
+          # path: x-spreadsheet
+
+      - name: build
+        run: |
+          npm ci
+          npm run build
+
+      - name: no-maps
+        run: |
+          rm ./dist/*.map
+
+      - name: pack
+        run: |
+          mkdir ./pkg
+          npm pack --pack-destination ./pkg
+
+      - name: Build Summary
+        # if: vars.CI_DEBUG == 'true'
+        run: |
+          touch build_summary.md
+          echo "# Build Summary" >> build_summary.md
+          echo "#### @nmemonica/x-spreadsheet" >> build_summary.md
+          print "tar -tzvf ./pkg/" >> build_summary.md
+          ls ./pkg >> build_summary.md
+          echo "<pre>" >> build_summary.md
+          tar -tzvf ./pkg/nmemonica-x-spreadsheet-*.tgz >> build_summary.md
+          echo "</pre>" >> build_summary.md
+          cat build_summary.md >> $GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a #actions/upload-artifact@v7
+        with:
+          name: nmemonica-x-spreadsheet-wip
+          path: pkg/
+          compression-level: 0
+          retention-days: 1
+

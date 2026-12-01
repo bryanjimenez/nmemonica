@@ -1,0 +1,58 @@
+on: push
+permissions:
+  # pages: write      # deploy to gh-pages
+  id-token: write   # verify deploy source
+
+jobs:
+  pull-dep-voice-en:
+    uses: ./.github/workflows/job-pull-wip-dep-voice-en.yml
+    secrets: inherit
+
+  # pull-dep-x-spreadsheet:
+  #   uses: ./.github/workflows/job-pull-wip-dep-x-spreadsheet.yml
+  #   secrets: inherit
+
+  build-dep-voice-en:
+    needs: [pull-dep-voice-en]
+    uses: ./.github/workflows/job-build-wip-dep-voice-en.yml
+
+  # build-dep-x-spreadsheet:
+  #   needs: [pull-dep-x-spreadsheet]
+  #   uses: ./.github/workflows/job-build-wip-dep-x-spreadsheet.yml
+
+  build-app:
+    # needs: [build-dep-voice-en, build-dep-x-spreadsheet]
+    needs: [build-dep-voice-en]
+    uses: ./.github/workflows/job-build-app.yml
+
+  # build-docs:
+  #   uses: ./.github/workflows/job-build-docs.yml
+  # coverage:
+  #   uses: ./.github/workflows/job-coverage.yml
+
+  publish:
+    # needs: [build-app, build-docs, coverage]
+    needs: [build-app]
+    environment: ci
+    runs-on: ubuntu-latest
+    # permissions:
+      # pages: write      # deploy to gh-pages
+      # id-token: write   # verify deploy source
+    steps:
+      # - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 #actions/download-artifact@v8
+      #   with:
+      #     name: dist
+      #     path: dist
+      # - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 #actions/download-artifact@v8
+      #   with:
+      #     name: docs
+      #     path: dist/docs
+      # - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 #actions/upload-pages-artifact@v5
+      #   with: 
+      #     name: github_pages
+      #     path: dist/
+      #     include-hidden-files: false
+      #     retention-days: 1
+
+      - name: Deploy to gh-pages dry-run
+        run: echo "deploy-test-done"
